@@ -1,8 +1,8 @@
 package com.bloodrakestudios.omniport
 
 import android.hardware.usb.*
-import dev.mobile.dadb.AdbKeyPair
-import dev.mobile.dadb.Dadb
+import dadb.AdbKeyPair
+import dadb.Dadb
 import okio.Buffer
 import okio.Sink
 import okio.Source
