@@ -14,7 +14,7 @@ It can also:
 - Package: `com.bloodrakestudios.omniport`
 - Min SDK 26, target / compile SDK 34
 - Kotlin, Android Gradle Plugin 8.5.2
-- USB ADB transport via `dev.mobile:dadb`
+- USB ADB transport via a vendored copy of dadb 1.2.7 in the `:dadb` module (see `dadb/README.md`)
 
 ## Build
 

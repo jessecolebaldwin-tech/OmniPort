@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "OmniPort"
 include(":app")
+include(":dadb")
