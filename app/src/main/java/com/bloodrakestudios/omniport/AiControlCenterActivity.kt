@@ -19,7 +19,7 @@ class AiControlCenterActivity : AppCompatActivity() {
  private val prefs by lazy { getSharedPreferences("rootmind_ai", MODE_PRIVATE) }
  private val secrets by lazy { AndroidKeystoreSecretProvider(this) }
  private val ink=0xFFF1F5F9.toInt(); private val muted=0xFF94A3B8.toInt()
- private val accent=0xFF38BDF8.toInt(); private val panel=0xFF111827.toInt()
+ private val accent=0xFF63E6AD.toInt(); private val panel=0xFF111B24.toInt()
  private var localRuntime: LiteRtLocalModelRuntime?=null
  private val chatHistory=mutableListOf<AiMessage>()
  private lateinit var localStatus:TextView; private lateinit var status:TextView
@@ -29,10 +29,10 @@ class AiControlCenterActivity : AppCompatActivity() {
  private val modelPicker=registerForActivityResult(ActivityResultContracts.OpenDocument()){ uri:Uri? -> uri?.let{importLocalModel(it)} }
 
  override fun onCreate(savedInstanceState:Bundle?) {
-  super.onCreate(savedInstanceState); title="ROOT//MIND · AI CONTROL"
-  val root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,24,22,28);setBackgroundColor(0xFF090D16.toInt())}
+  super.onCreate(savedInstanceState); title="PROJECT CONTROL · AI CORE"
+  val root=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(22,24,22,28);setBackgroundColor(0xFF090D13.toInt())}
   val scroll=ScrollView(this).apply{addView(root)}
-  root.label("ROOT//MIND",25,accent,true);root.label("AI CONTROL CENTER",13,muted,true)
+  root.label("PROJECT CONTROL",25,accent,true);root.label("AI COMMAND CENTER",13,muted,true)
   root.label("Connect on-device intelligence and cloud providers.",14,ink)
   root.cardTitle("01  INTELLIGENCE ROUTING")
   root.label("Cloud use always requires approval for each request.",13,muted)
