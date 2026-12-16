@@ -39,3 +39,6 @@ The ROOT//MIND work is being developed on a separate branch so the existing Omni
 6. Verify LiteRT-LM dependency compatibility and build the APK; then import a supported local model and test inference on the Galaxy A17.\n7. Live-test cloud chat with a provider endpoint and key entered locally in the app.
 7. Add ADB pairing/OTG modules with device identity confirmation and safe command allowlists.
 8. Build, inspect, and test APK on the actual Galaxy A17 before calling it install-ready.
+
+
+Latest CI recheck: repaired MainActivity navigation syntax and Kotlin compiler DSL migrations in app and dadb modules. Awaiting fresh assembleDebug validation.
