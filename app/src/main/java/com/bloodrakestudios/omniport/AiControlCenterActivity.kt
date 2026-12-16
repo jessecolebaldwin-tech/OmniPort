@@ -39,7 +39,7 @@ class AiControlCenterActivity : AppCompatActivity() {
     private val muted = 0xFF94A3B8.toInt()
     private val accent = 0xFF38BDF8.toInt()
     private val panel = 0xFF111827.toInt()
-    private var localRuntime: LiteRtLocalModelRuntime? = null
+    private var localRuntime: LiteRtLocalModelRuntime? = null\n    private val chatHistory = mutableListOf<AiMessage>()
     private lateinit var localStatus: TextView
     private lateinit var status: TextView
     private lateinit var transcript: TextView
@@ -122,147 +122,28 @@ class AiControlCenterActivity : AppCompatActivity() {
                     require(file.length() > 1024L * 1024L) { "The selected file is too small to be a language model." }
                     file
                 }
-                val runtime = LiteRtLocalModelRuntime(target, cacheDir)
-                status.text = "Loading local model. First startup can take a while…"
+                loadLocalModel(target)
+            } catch (e: Exception) {
+                status.text = "Local model import error: ${e.message}"
+            }
+        }
+    }
+
+    private fun loadLocalModel(file: File) {
+        status.text = "Loading local model. First startup can take a while…"
+        lifecycleScope.launch {
+            val runtime = LiteRtLocalModelRuntime(file, cacheDir)
+            try {
                 withContext(Dispatchers.IO) { runtime.initialize() }
                 localRuntime?.close()
                 localRuntime = runtime
-                localStatus.text = "READY · ${target.length() / (1024 * 1024)} MB · CPU"
+                localStatus.text = "READY · ${file.length() / (1024 * 1024)} MB · CPU"
                 status.text = "Local model loaded. Local requests can now run without internet."
             } catch (e: Exception) {
+                runtime.close()
+                localStatus.text = "LOAD FAILED"
                 status.text = "Local model error: ${e.message}"
             }
         }
     }
 
-    private fun saveSettings() {
-        val url = endpoint.text.toString().trim()
-        val modelName = model.text.toString().trim()
-        if (url.isNotBlank() && !url.startsWith("https://")) {
-            status.text = "Cloud endpoint must start with https://"
-            return
-        }
-        prefs.edit()
-            .putInt("routing_mode", routing.selectedItemPosition)
-            .putString("endpoint", url)
-            .putString("model", modelName)
-            .apply()
-        val key = apiKey.text.toString()
-        try {
-            if (key.isNotBlank()) secrets.saveCloudApiKey(key)
-            apiKey.setText("")
-            status.text = "Settings saved. API key encrypted in Android Keystore."
-        } catch (e: Exception) {
-            status.text = "Could not save credential: ${e.message}"
-        }
-    }
-
-    private fun sendMessage() {
-        val text = prompt.text.toString().trim()
-        if (text.isBlank()) { status.text = "Enter a message first."; return }
-        saveSettingsIfValid() ?: return
-        val mode = AiRoutingMode.values()[routing.selectedItemPosition.coerceIn(0, AiRoutingMode.values().lastIndex)]
-        val cloudMayBeNeeded = mode != AiRoutingMode.LOCAL_ONLY
-        val run = { consent: Boolean ->
-            prompt.setText("")
-            transcript.append("\n\nYOU: $text\nROOT//MIND: thinking…")
-            status.text = "Routing request…"
-            lifecycleScope.launch {
-                try {
-                    val endpointConfig = CloudEndpointConfig(
-                        baseUrl = endpoint.text.toString().trim(),
-                        model = model.text.toString().trim(),
-                        allowCloud = true
-                    )
-                    val cloud = CloudChatCompletionsProvider(endpointConfig, secrets)
-                    val local = localRuntime?.let { LocalAiProvider(it, "LiteRT-LM local model") }
-                    val router = HybridAiRouter(local, cloud)
-                    val response = withContext(Dispatchers.IO) {
-                        router.generate(
-                            AiRequest(listOf(AiMessage("user", text))),
-                            AiRoutingPolicy(mode = mode, cloudConsentForThisRequest = consent)
-                        )
-                    }
-                    transcript.append("\n\n[${response.provider.name} · ${response.model}]\n${response.text}")
-                    status.text = "Reply received from ${response.provider.name.lowercase()} provider."
-                } catch (e: Exception) {
-                    transcript.append("\n\n[Request failed]\n${e.message}")
-                    status.text = "AI request failed: ${e.message}"
-                }
-            }
-        }
-        if (cloudMayBeNeeded) {
-            AlertDialog.Builder(this)
-                .setTitle("Allow cloud AI for this request?")
-                .setMessage("If local inference is unavailable or cloud routing is selected, this message will be sent to the configured provider. It may be processed under that provider's privacy policy.")
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Allow once") { _, _ -> run(true) }
-                .show()
-        } else run(false)
-    }
-
-    private fun saveSettingsIfValid(): Boolean? {
-        val url = endpoint.text.toString().trim()
-        if (url.isNotBlank() && !url.startsWith("https://")) {
-            status.text = "Cloud endpoint must use HTTPS."
-            return null
-        }
-        prefs.edit().putInt("routing_mode", routing.selectedItemPosition)
-            .putString("endpoint", url).putString("model", model.text.toString().trim()).apply()
-        val key = apiKey.text.toString()
-        if (key.isNotBlank()) {
-            try { secrets.saveCloudApiKey(key); apiKey.setText("") }
-            catch (e: Exception) { status.text = "Credential error: ${e.message}"; return null }
-        }
-        return true
-    }
-
-    private fun currentModelStatus(): String =
-        if (File(filesDir, "rootmind-model.litertlm").exists()) "MODEL FILE IMPORTED · LOAD AFTER OPEN" else "No model selected"
-
-    override fun onDestroy() {
-        localRuntime?.close()
-        localRuntime = null
-        super.onDestroy()
-    }
-
-    private fun LinearLayout.label(value: String, size: Int, color: Int, bold: Boolean = false) {
-        addView(TextView(this@AiControlCenterActivity).apply {
-            text = value; textSize = size.toFloat(); setTextColor(color)
-            if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setPadding(0, 5, 0, 5)
-        })
-    }
-
-    private fun LinearLayout.cardTitle(value: String) {
-        addView(TextView(this@AiControlCenterActivity).apply {
-            text = value; textSize = 14f; setTextColor(accent); setPadding(0, 22, 0, 8)
-        })
-    }
-
-    private fun LinearLayout.statusLine(key: String, value: String): TextView {
-        val result = TextView(this@AiControlCenterActivity).apply {
-            text = "$key     $value"; textSize = 12f; setTextColor(ink)
-            setPadding(14, 12, 14, 12); setBackgroundColor(panel)
-        }
-        addView(result, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 5 })
-        return result
-    }
-
-    private fun LinearLayout.field(hintText: String, initial: String): EditText {
-        val edit = EditText(this@AiControlCenterActivity).apply {
-            hint = hintText; setText(initial); setTextColor(ink); setHintTextColor(muted)
-            textSize = 14f; singleLine = true; setPadding(12, 8, 12, 8); setBackgroundColor(panel)
-        }
-        addView(edit, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 8 })
-        return edit
-    }
-
-    private fun LinearLayout.actionButton(label: String, action: () -> Unit) {
-        addView(Button(this@AiControlCenterActivity).apply {
-            text = label; setOnClickListener { action() }
-        }, matchWidth())
-    }
-
-    private fun matchWidth() = LinearLayout.LayoutParams(-1, -2)
-}
