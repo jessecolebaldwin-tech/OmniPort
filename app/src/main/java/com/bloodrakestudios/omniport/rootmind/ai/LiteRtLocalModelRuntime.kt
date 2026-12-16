@@ -55,13 +55,12 @@ class LiteRtLocalModelRuntime(
 
     override suspend fun complete(request: AiRequest): String = withContext(dispatcher) {
         check(engine != null && conversation != null) { "Load a .litertlm model before using local AI." }
-        val prompt = buildString {
-            request.messages.forEach { message ->
-                append(message.role.uppercase()).append(": ").append(message.content).append("\n")
-            }
-            append("ASSISTANT:")
-        }
-        conversation!!.sendMessageAsync(prompt).let { flow ->
+        val latestUserMessage = request.messages.lastOrNull {
+            it.role.equals("user", ignoreCase = true)
+        } ?: request.messages.lastOrNull() ?: error("The request contains no messages.")
+        // LiteRT-LM Conversation already retains prior turns. Sending the full transcript
+        // again here would duplicate context on every local request.
+        conversation!!.sendMessageAsync(latestUserMessage.content).let { flow ->
             val answer = StringBuilder()
             flow.collect { chunk -> answer.append(chunk.toString()) }
             answer.toString()
