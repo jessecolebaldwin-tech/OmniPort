@@ -19,6 +19,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
+// ROOTMIND_BUILD_RECHECK: keep the CI compile pointed at the corrected navigation source.
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
