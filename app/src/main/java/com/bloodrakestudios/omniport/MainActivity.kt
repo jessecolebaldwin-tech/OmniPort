@@ -71,7 +71,10 @@ class MainActivity : AppCompatActivity() {
             registerReceiver(usbReceiver, filter)
         }
 
-        binding.btnScan.setOnClickListener { scanAndConnect() }\n        binding.btnAiControl.setOnClickListener {\n            startActivity(Intent(this, AiControlCenterActivity::class.java))\n        }
+        binding.btnScan.setOnClickListener { scanAndConnect() }
+        binding.btnAiControl.setOnClickListener {
+            startActivity(Intent(this, AiControlCenterActivity::class.java))
+        }
 
         binding.btnHiddenMenu.setOnClickListener {
             runRemoteCommand("am start -n com.sec.android.app.hwmoduletest/.HwModuleTest")
