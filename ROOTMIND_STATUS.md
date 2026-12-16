@@ -1,6 +1,6 @@
 # ROOT//MIND A17 — build status
 
-## Current milestone: AI Control Center shell added
+## Current milestone: Hybrid AI provider wiring added
 
 Target device: Samsung Galaxy A17 5G (user-reported One UI 9.0 / Android 17; exact model SKU still unverified).
 
@@ -10,7 +10,7 @@ The ROOT//MIND work is being developed on a separate branch so the existing Omni
 - Added a dedicated AI Control Center screen reachable from the OmniPort landing screen.
 - Added locally persisted routing-mode, cloud endpoint, and model-name preferences.
 - Added visible readiness/status panels for local inference, cloud credentials, plugins, autonomy, cloud consent, and emergency stop.
-- Clearly labels provider, plugin, and emergency-stop integrations that are not yet wired, rather than presenting placeholders as working features.
+- Added LiteRT-LM Android dependency and a CPU-backed local runtime adapter for `.litertlm` models.\n- Added local model import into app-private storage and automatic reload when the Control Center opens.\n- Connected chat requests through the existing HybridAiRouter.\n- Added an OpenAI-compatible HTTPS cloud provider path.\n- Added AES-GCM API-key encryption with a key held in Android Keystore.\n- Added a per-request cloud-consent confirmation dialog.\n- Added chat history for cloud requests and persistent local conversation context.\n- Added optional LiteRT GPU native-library declarations; CPU remains the selected backend for compatibility.
 - Typed capability actions and operation risk levels.
 - Minimum-risk classification for each operation.
 - Deny-by-default permission broker.
@@ -27,7 +27,7 @@ The ROOT//MIND work is being developed on a separate branch so the existing Omni
 - Permission grants are currently in-memory only; they do not survive process death.
 - AuditRecord is a data model, not yet a persistent append-only audit store.
 - SkillEngine is a local policy core, not yet connected to a dashboard or durable storage.
-- No Android runtime permission adapters, SAF file picker, PackageInstaller flow, wireless ADB pairing UI, AI provider, plugin installer, or emergency-stop UI has been completed yet.
+- No plugin execution bridge or emergency-stop UI has been completed yet.\n- LiteRT-LM runtime integration has not yet been verified by a successful Android build or device test.\n- Cloud provider integration has not yet been live-tested with a user's provider endpoint and API key.\n- The local model file must be imported by the user; it is not bundled in the APK.
 - No APK build result is claimed for this milestone.
 
 ### Next engineering steps
@@ -36,6 +36,6 @@ The ROOT//MIND work is being developed on a separate branch so the existing Omni
 3. Persist skill progress and grants using encrypted app-private storage; provide grant review and revoke-all UI.
 4. Add audit storage and emergency stop.
 5. Add SAF and PackageInstaller adapters.
-6. Add local/cloud AI provider interface with explicit cloud-data controls.
+6. Verify LiteRT-LM dependency compatibility and build the APK; then import a supported local model and test inference on the Galaxy A17.\n7. Live-test cloud chat with a provider endpoint and key entered locally in the app.
 7. Add ADB pairing/OTG modules with device identity confirmation and safe command allowlists.
 8. Build, inspect, and test APK on the actual Galaxy A17 before calling it install-ready.
