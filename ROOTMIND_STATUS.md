@@ -1,12 +1,16 @@
 # ROOT//MIND A17 — build status
 
-## Current milestone: security foundation committed
+## Current milestone: AI Control Center shell added
 
 Target device: Samsung Galaxy A17 5G (user-reported One UI 9.0 / Android 17; exact model SKU still unverified).
 
 The ROOT//MIND work is being developed on a separate branch so the existing OmniPort main branch is not overwritten.
 
 ### Implemented in this milestone
+- Added a dedicated AI Control Center screen reachable from the OmniPort landing screen.
+- Added locally persisted routing-mode, cloud endpoint, and model-name preferences.
+- Added visible readiness/status panels for local inference, cloud credentials, plugins, autonomy, cloud consent, and emergency stop.
+- Clearly labels provider, plugin, and emergency-stop integrations that are not yet wired, rather than presenting placeholders as working features.
 - Typed capability actions and operation risk levels.
 - Minimum-risk classification for each operation.
 - Deny-by-default permission broker.
