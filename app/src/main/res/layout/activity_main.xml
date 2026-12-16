@@ -2,8 +2,9 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#090d16"
-    android:padding="16dp">
+    android:background="#090D13"
+    android:fillViewport="true"
+    android:padding="18dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,110 +14,216 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="OMNIPORT // OTG ADB ENGINE"
-            android:textColor="#38bdf8"
-            android:textSize="18sp"
+            android:text="PROJECT CONTROL"
+            android:textColor="#63E6AD"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="3dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CYBERNETIC COMMAND INTERFACE"
+            android:textColor="#8B9AAA"
+            android:textSize="11sp"
+            android:letterSpacing="0.12"
+            android:layout_marginBottom="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#111B24"
+            android:padding="20dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:background="@drawable/control_core_orb"
+                android:gravity="center"
+                android:text="◎"
+                android:textColor="#D9FFF0"
+                android:textSize="58sp"
+                android:fontFamily="sans-serif-light" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="CONTROL CORE"
+                android:textColor="#E5F2EC"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="AI COMMAND // HYBRID INTELLIGENCE"
+                android:textColor="#8DA99B"
+                android:textSize="10sp"
+                android:letterSpacing="0.06" />
+
+            <Button
+                android:id="@+id/btnAiControl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="OPEN AI COMMAND CENTER"
+                android:backgroundTint="#167A59"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="01  DEVICE LINK"
+            android:textColor="#63E6AD"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="8dp" />
 
         <TextView
             android:id="@+id/txtStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#1e293b"
-            android:padding="12dp"
+            android:background="#17232D"
+            android:padding="14dp"
             android:text="Waiting for OTG connection..."
-            android:textColor="#22c55e"
+            android:textColor="#63E6AD"
             android:textStyle="bold"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnScan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SCAN / CONNECT USB-OTG"
+            android:backgroundTint="#245B70"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="02  DEVICE TELEMETRY"
+            android:textColor="#63E6AD"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="8dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#111827"
+            android:background="#111B24"
             android:orientation="vertical"
             android:padding="14dp"
-            android:layout_marginBottom="12dp">
+            android:layout_marginBottom="14dp">
 
             <TextView
                 android:id="@+id/txtModel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Model: --"
-                android:textColor="#f8fafc"
-                android:paddingBottom="4dp" />
+                android:textColor="#E5EDF3"
+                android:paddingBottom="7dp" />
 
             <TextView
                 android:id="@+id/txtSerial"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Serial: --"
-                android:textColor="#f8fafc"
-                android:paddingBottom="4dp" />
+                android:textColor="#B5C3CF"
+                android:paddingBottom="7dp" />
 
             <TextView
                 android:id="@+id/txtImei"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="IMEI: --"
-                android:textColor="#38bdf8"
-                android:textStyle="bold"
-                android:paddingBottom="4dp" />
+                android:textColor="#B5C3CF"
+                android:paddingBottom="7dp" />
 
             <TextView
                 android:id="@+id/txtKnox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Knox Bit: --"
-                android:textColor="#94a3b8" />
+                android:textColor="#8B9AAA" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/btnScan"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Re-Scan / Connect OTG Device"
-            android:backgroundTint="#0284c7"
-            android:textColor="#ffffff"
-            android:layout_marginBottom="6dp" />
+            android:text="03  DEVICE OPERATIONS"
+            android:textColor="#63E6AD"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="8dp" />
 
         <Button
             android:id="@+id/btnSideload"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Push &amp; Install APK to Target"
-            android:backgroundTint="#059669"
-            android:textColor="#ffffff"
+            android:text="INSTALL APK TO CONNECTED DEVICE"
+            android:backgroundTint="#167A59"
+            android:textColor="#FFFFFF"
             android:layout_marginBottom="6dp" />
 
         <Button
             android:id="@+id/btnHiddenMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Remote Launch: Samsung HW Test (*#0*#)"
-            android:backgroundTint="#334155"
-            android:textColor="#ffffff"
+            android:text="OPEN SAMSUNG HARDWARE DIAGNOSTICS"
+            android:backgroundTint="#263442"
+            android:textColor="#E5EDF3"
             android:layout_marginBottom="6dp" />
 
         <Button
             android:id="@+id/btnUsbSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Remote Launch: USB Mode Menu (*#0808#)"
-            android:backgroundTint="#334155"
-            android:textColor="#ffffff"
-            android:layout_marginBottom="12dp" />
+            android:text="OPEN USB CONFIGURATION"
+            android:backgroundTint="#263442"
+            android:textColor="#E5EDF3"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="04  ACTIVITY CONSOLE"
+            android:textColor="#63E6AD"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:layout_marginBottom="8dp" />
 
         <TextView
             android:id="@+id/txtConsole"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:background="#020617"
+            android:background="#05090D"
             android:fontFamily="monospace"
-            android:padding="10dp"
-            android:text="> OmniPort Core Initialized."
-            android:textColor="#4ade80"
+            android:padding="12dp"
+            android:text="> PROJECT CONTROL CORE INITIALIZED."
+            android:textColor="#63E6AD"
             android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="ROOT//MIND ENGINE  •  CONTROL INTERFACE"
+            android:textColor="#687B8B"
+            android:textSize="10sp" />
 
     </LinearLayout>
 </ScrollView>

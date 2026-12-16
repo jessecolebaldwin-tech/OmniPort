@@ -19,6 +19,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
+// ROOTMIND_BUILD_RECHECK: keep the CI compile pointed at the corrected navigation source.
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -72,6 +73,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnScan.setOnClickListener { scanAndConnect() }
+        binding.btnAiControl.setOnClickListener {
+            startActivity(Intent(this, AiControlCenterActivity::class.java))
+        }
 
         binding.btnHiddenMenu.setOnClickListener {
             runRemoteCommand("am start -n com.sec.android.app.hwmoduletest/.HwModuleTest")
