@@ -2,7 +2,7 @@ name: Build OmniPort APK
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main", "master", "rootmind-a17-foundation" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
