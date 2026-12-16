@@ -27,8 +27,8 @@ The ROOT//MIND work is being developed on a separate branch so the existing Omni
 - Permission grants are currently in-memory only; they do not survive process death.
 - AuditRecord is a data model, not yet a persistent append-only audit store.
 - SkillEngine is a local policy core, not yet connected to a dashboard or durable storage.
-- No plugin execution bridge or emergency-stop UI has been completed yet.\n- LiteRT-LM runtime integration has not yet been verified by a successful Android build or device test.\n- Cloud provider integration has not yet been live-tested with a user's provider endpoint and API key.\n- The local model file must be imported by the user; it is not bundled in the APK.
-- No APK build result is claimed for this milestone.
+- No plugin execution bridge or emergency-stop UI has been completed yet.\n- LiteRT-LM runtime compiles in CI build #47; actual local inference remains untested on the Galaxy A17.\n- Cloud provider integration has not yet been live-tested with a user's provider endpoint and API key.\n- The local model file must be imported by the user; it is not bundled in the APK.
+- GitHub Actions run #47 completed successfully and uploaded the `OmniPort-Debug-APK` artifact (about 28 MB); physical-device installation is still pending.
 
 ### Next engineering steps
 1. Add a ROOT//MIND dashboard and make it the app's landing experience.
@@ -41,4 +41,4 @@ The ROOT//MIND work is being developed on a separate branch so the existing Omni
 8. Build, inspect, and test APK on the actual Galaxy A17 before calling it install-ready.
 
 
-Latest CI recheck: repaired MainActivity navigation syntax and Kotlin compiler DSL migrations in app and dadb modules. Awaiting fresh assembleDebug validation.
+Latest CI recheck: GitHub Actions run #47 succeeded on `rootmind-a17-foundation`; Gradle setup, `assembleDebug`, and APK artifact upload all passed.
