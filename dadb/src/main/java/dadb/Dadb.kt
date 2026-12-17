@@ -17,8 +17,6 @@
 
 package dadb
 
-import dadb.adbserver.AdbServer
-import dadb.forwarding.TcpForwarder
 import okio.*
 import java.io.Closeable
 import java.io.File
@@ -222,13 +220,7 @@ interface Dadb : AutoCloseable {
         waitRootOrClose(this, root = false)
     }
 
-    @Throws(InterruptedException::class)
-    fun tcpForward(hostPort: Int, targetPort: Int): AutoCloseable {
-        val forwarder = TcpForwarder(this, hostPort, targetPort)
-        forwarder.start()
-
-        return forwarder
-    }
+  
 
     companion object {
 
@@ -255,32 +247,9 @@ interface Dadb : AutoCloseable {
             }
         }
 
-        @JvmStatic
-        @JvmOverloads
-        fun discover(host: String = "localhost", keyPair: AdbKeyPair? = AdbKeyPair.readDefault()): Dadb? {
-            return list(host, keyPair).firstOrNull()
-        }
+  
 
-        @JvmStatic
-        @JvmOverloads
-        fun list(host: String = "localhost", keyPair: AdbKeyPair? = AdbKeyPair.readDefault()): List<Dadb> {
-            val dadbs = AdbServer.listDadbs(adbServerHost = host)
-            if (dadbs.isNotEmpty()) return dadbs
-
-            return (MIN_EMULATOR_PORT .. MAX_EMULATOR_PORT).mapNotNull { port ->
-                val dadb = create(host, port, keyPair)
-                val response = try {
-                    dadb.shell("echo success").allOutput
-                } catch (ignore : Throwable) {
-                    null
-                }
-                if (response == "success\n") {
-                    dadb
-                } else {
-                    null
-                }
-            }
-        }
+  
 
         private fun waitRootOrClose(dadb: Dadb, root: Boolean) {
             while (true) {
